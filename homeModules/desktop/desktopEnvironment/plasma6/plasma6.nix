@@ -64,7 +64,8 @@
             enable = true;
           };
           turnOffDisplay = {
-            idleTimeout = "never";
+            idleTimeout = 900;
+            idleTimeoutWhenLocked = 900;
           };
           whenLaptopLidClosed = "sleep";
           whenSleepingEnter = "standby";
