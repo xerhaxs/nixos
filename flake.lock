@@ -485,6 +485,18 @@
         "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/26GXFp06/mezz_config-26.3-fabric-0.7.1.jar"
       }
     },
+    "mc-polymer": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-nDdASs19tEWEUlFa3Ml3eeJx7NQfJy7Vguzpo95BQPg=",
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/xGdtZczs/versions/pA7tHJZE/polymer-bundled-0.18.7%2B26.3.jar"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/xGdtZczs/versions/pA7tHJZE/polymer-bundled-0.18.7%2B26.3.jar"
+      }
+    },
     "mc-tabtps": {
       "flake": false,
       "locked": {
@@ -495,6 +507,18 @@
       "original": {
         "type": "file",
         "url": "https://cdn.modrinth.com/data/cUhi3iB2/versions/prer9z2m/tabtps-fabric-mc26.3-1.4.3.jar"
+      }
+    },
+    "mc-universal-graves": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-pzMv9RAwFijNLbguYzzuUlQop+mTvkZCa7TJBNYwev8=",
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/yn9u3ypm/versions/r9hY06vQ/graves-3.13.0%2B26.3.jar"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/yn9u3ypm/versions/r9hY06vQ/graves-3.13.0%2B26.3.jar"
       }
     },
     "mc-worldedit": {
@@ -782,7 +806,9 @@
         "mc-lithium": "mc-lithium",
         "mc-luckperms": "mc-luckperms",
         "mc-mezzconfig": "mc-mezzconfig",
+        "mc-polymer": "mc-polymer",
         "mc-tabtps": "mc-tabtps",
+        "mc-universal-graves": "mc-universal-graves",
         "mc-worldedit": "mc-worldedit",
         "nix-colors": "nix-colors",
         "nix-minecraft": "nix-minecraft",

@@ -37,17 +37,6 @@
     "threshold": -20.0,
     "wet": 0.0
   },
-  "deepfilternet#0": {
-    "attenuation-limit": 18.0,
-    "bypass": false,
-    "input-gain": 0.0,
-    "max-df-processing-threshold": 20.0,
-    "max-erb-processing-threshold": 30.0,
-    "min-processing-buffer": 0,
-    "min-processing-threshold": 5.0,
-    "output-gain": 0.0,
-    "post-filter-beta": 0.019999999552965164
-  },
   "deesser#0": {
     "bypass": false,
     "detection": "RMS",
@@ -83,7 +72,7 @@
       },
       "band1": {
         "frequency": 200.0,
-        "gain": -2.5,
+        "gain": 0.0,
         "mode": "RLC (MT)",
         "mute": false,
         "q": 1.0,
@@ -93,11 +82,11 @@
         "width": 4.0
       },
       "band2": {
-        "frequency": 450.0,
-        "gain": -1.5,
+        "frequency": 1000.0,
+        "gain": -3.0,
         "mode": "BWC (MT)",
         "mute": false,
-        "q": 1.2,
+        "q": 1.0,
         "slope": "x2",
         "solo": false,
         "type": "Bell",
@@ -145,7 +134,7 @@
       },
       "band1": {
         "frequency": 200.0,
-        "gain": -2.5,
+        "gain": 0.0,
         "mode": "RLC (MT)",
         "mute": false,
         "q": 1.0,
@@ -155,11 +144,11 @@
         "width": 4.0
       },
       "band2": {
-        "frequency": 450.0,
-        "gain": -1.5,
+        "frequency": 1000.0,
+        "gain": -3.0,
         "mode": "BWC (MT)",
         "mute": false,
-        "q": 1.2,
+        "q": 1.0,
         "slope": "x2",
         "solo": false,
         "type": "Bell",
@@ -254,7 +243,6 @@
   },
   "plugins_order": [
     "stereo_tools#0",
-    "deepfilternet#0",
     "gate#0",
     "equalizer#0",
     "compressor#0",

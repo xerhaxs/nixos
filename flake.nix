@@ -143,8 +143,16 @@
       url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/26GXFp06/mezz_config-26.3-fabric-0.7.1.jar";
       flake = false;
     };
+    mc-polymer = {
+      url = "https://cdn.modrinth.com/data/xGdtZczs/versions/pA7tHJZE/polymer-bundled-0.18.7%2B26.3.jar";
+      flake = false;
+    };
     mc-tabtps = {
       url = "https://cdn.modrinth.com/data/cUhi3iB2/versions/prer9z2m/tabtps-fabric-mc26.3-1.4.3.jar";
+      flake = false;
+    };
+    mc-universal-graves = {
+      url = "https://cdn.modrinth.com/data/yn9u3ypm/versions/r9hY06vQ/graves-3.13.0%2B26.3.jar";
       flake = false;
     };
     mc-worldedit = {

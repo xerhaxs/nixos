@@ -24,8 +24,8 @@
     ];
 
     # Chain for a Rode Procaster on input 1 of a Behringer UMC22 (docs/microphone.md): mono from the left
-    # channel, DeepFilterNet against preamp noise, soft gate, EQ (high-pass 85 Hz, less 200 and 450 Hz,
-    # a little presence), compressor 3:1, de-esser, limiter -1 dB.
+    # channel, soft gate, EQ (high-pass 85 Hz, less 1 kHz, a little presence), compressor 3:1, de-esser,
+    # limiter -1 dB.
     services.easyeffects = {
       enable = true;
       preset.input = "microphone";
