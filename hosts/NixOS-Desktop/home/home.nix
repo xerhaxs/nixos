@@ -44,6 +44,7 @@
     };
     editing = {
       "3dprinting".enable = true;
+      blender.enable = true;
     };
     gaming.hytale.enable = true;
     # Rode Procaster on the Behringer UMC22, only connected here (docs/microphone.md).
@@ -52,4 +53,9 @@
   };
 
   homeManager.desktop.favoritesExclude = [ "com.github.flxzt.rnote" ];
+
+  # Audio goes out as PCM and follows the selected output (Denon 5.1 or monitor speakers).
+  # Ctrl+P toggles passthrough to the Denon; the stream then ignores the system volume.
+  programs.mpv.bindings."Ctrl+p" =
+    "no-osd cycle-values audio-spdif \"ac3,eac3,dts,dts-hd,truehd\" \"\"; show-text \"Passthrough: \${?audio-spdif==:off}\${!audio-spdif==:on}\"";
 }

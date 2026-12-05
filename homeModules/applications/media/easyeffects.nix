@@ -32,6 +32,14 @@
       extraPresets.microphone.input = lib.importJSON ./easyeffects-microphone.json;
     };
 
+    # Only the microphone is processed. By default Easy Effects pulls every playback stream into its
+    # stereo sink, which drops surround channels and loses audio when its output device disappears.
+    home.activation.easyeffectsConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      CONFIG="$HOME/.config/easyeffects/db/easyeffectsrc"
+      mkdir -p "$(dirname "$CONFIG")"
+      ${pkgs.crudini}/bin/crudini --ini-options=nospace --set "$CONFIG" EffectsPipelines processAllOutputs false
+    '';
+
     home.persistence."/persistent" = lib.mkIf osConfig.nixos.disko.disko-luks-btrfs-tmpfs.enable {
       directories = [
         ".config/easyeffects"
