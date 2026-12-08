@@ -7,7 +7,6 @@ Input and output devices: audio, bluetooth, camera, input devices, printing and 
 ## How it works
 
 - Audio (PipeWire), Bluetooth, camera, input devices (VIA, Xbox dongle) and printing/scanning (CUPS, SANE).
-- `sane-extra-config.nix` adds the option `hardware.sane.extraConfig` for additional SANE backend settings.
 
 ## Contents
 
@@ -19,7 +18,6 @@ Input and output devices: audio, bluetooth, camera, input devices, printing and 
 | `default.nix` | Imports the modules of this folder and defines the bundle option `nixos.userEnvironment.io.enable`. |
 | `input.nix` | Enable standard I/O settings. |
 | `printing.nix` | Enable printing. |
-| `sane-extra-config.nix` |  |
 
 ## Options
 

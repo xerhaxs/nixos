@@ -1,6 +1,8 @@
 inputs: final: prev: {
   dangerzone = final.callPackage ./dangerzone/package.nix { src = inputs.dangerzone; };
 
+  gogrepoc = final.callPackage ./gogrepoc/package.nix { src = inputs.gogrepoc-src; };
+
   hyprgrass = final.callPackage ./hyprgrass/package.nix {
     inherit (inputs) hyprgrass-src wf-touch-src;
   };
@@ -27,19 +29,6 @@ inputs: final: prev: {
       patch -p1 -d vendor/github.com/rclone/Proton-API-Bridge < ${./rclone/proton-upload-deadlock.patch}
     '';
   });
-
-  # nixpkgs ships typepy 2, sqliteschema and SimpleSQLite still pin typepy < 2 (sbomnix needs them).
-  # Remove once nixpkgs relaxes the pins itself.
-  pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-    (_pyFinal: pyPrev: {
-      simplesqlite = pyPrev.simplesqlite.overridePythonAttrs (old: {
-        pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "typepy" ];
-      });
-      sqliteschema = pyPrev.sqliteschema.overridePythonAttrs (old: {
-        pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "typepy" ];
-      });
-    })
-  ];
 
   # nixpkgs links stalwart 0.15 against the system jemalloc (rust-jemalloc-sys-unprefixed) since
   # 11/2026, the binary then crashes at start (SIGSEGV in _rjem_je_arena_dalloc_small, also with

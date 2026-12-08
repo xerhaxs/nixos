@@ -70,6 +70,10 @@
     systemd.services.jellyfin.serviceConfig = {
       UMask = lib.mkForce "0007";
       PrivateUsers = lib.mkForce false;
+      # .NET sizes its heap by the memory it sees: without a limit the guide refresh (XMLTV) grew to
+      # 105 GB and pushed Server1 into swap. The garbage collector follows the cgroup limit; ffmpeg
+      # runs in the same cgroup, cached file pages are reclaimed and do not count against it.
+      MemoryMax = "32G";
     };
 
     environment.systemPackages = with pkgs; [

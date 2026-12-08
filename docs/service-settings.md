@@ -7,7 +7,7 @@ Rule of thumb: NixOS defines **how a service runs** (ports, paths, database, rev
 | Home Assistant | Name, units, time zone, killswitch script, included components | Integrations, devices, dashboards, automations, scenes and scripts (the last three in its own YAML files through `!include`) |
 | Sonarr, Radarr, Lidarr, Readarr, NZBHydra2 | Port, data path, updates and telemetry off | Indexers, download client, libraries, quality profiles, accounts |
 | SABnzbd | Base settings (`settings`) | Usenet servers, categories |
-| Jellyfin | Data path, GPU groups | Libraries, users, transcoding |
+| Jellyfin | Data path, GPU groups, hardware acceleration | Libraries, users, Live TV, QSV check ([`jellyfin.md`](jellyfin.md)) |
 | Syncthing | Devices and folders, completely (`overrideDevices`, `overrideFolders`): changes made in the UI are overwritten on the next deploy | Nothing permanent |
 | Pi-hole, Unbound | Blocklists, local DNS names, upstream, all settings | At most temporary changes (groups, exceptions) |
 | Grafana, Prometheus, Alertmanager | Data sources, dashboards, alerts, scrape targets | Admin password, additional own dashboards |

@@ -15,7 +15,8 @@ Own packages, added to nixpkgs as overlay in `flake.nix` (also `nix build .#dang
 | Path | Description |
 |---|---|
 | [`dangerzone/`](dangerzone/README.md) | Dangerzone built from source. |
+| [`gogrepoc/`](gogrepoc/README.md) | gogrepoc, downloads and updates the GOG installers of an account. |
 | [`hyprgrass/`](hyprgrass/README.md) | hyprgrass (touch gestures for Hyprland) at the commit that builds against Hyprland 0.56.2. |
-| `default.nix` | Overlay that adds the own packages (sources are flake inputs) and relaxes the typepy pin of sqliteschema and SimpleSQLite for sbomnix. |
+| `default.nix` | Overlay that adds the own packages (sources are flake inputs) and overrides of nixpkgs packages ([`docs/workarounds.md`](../docs/workarounds.md)). |
 | `images.json` | Container images with digest, the only pins outside of `flake.lock`. |
 | `update-images.nix` | `nix run .#update-images` updates `images.json`, `--check` only compares. |

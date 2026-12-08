@@ -16,6 +16,11 @@
     requires = [ "zfs-mounts-ready.service" ];
   };
 
+  systemd.services.gogrepoc = {
+    after = [ "zfs-mounts-ready.service" ];
+    requires = [ "zfs-mounts-ready.service" ];
+  };
+
   systemd.services.grafana = {
     after = [ "zfs-mounts-ready.service" ];
     requires = [ "zfs-mounts-ready.service" ];
@@ -42,6 +47,11 @@
   };
 
   systemd.services.kiwix-serve = {
+    after = [ "zfs-mounts-ready.service" ];
+    requires = [ "zfs-mounts-ready.service" ];
+  };
+
+  systemd.services.kiwix-update = {
     after = [ "zfs-mounts-ready.service" ];
     requires = [ "zfs-mounts-ready.service" ];
   };

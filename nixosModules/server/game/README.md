@@ -7,6 +7,7 @@ Game servers.
 ## How it works
 
 - `countdown.nix`: static countdown website on `countdown.<domain>`, date and texts are options set in the host.
+- `gogrepoc.nix`: weekly `gogrepoc update` (manifest of the account, filtered by `os` and `languages`) and `download` into `directory` (installers with DLCs, no extras). It never deletes; old versions and filtered out files are removed by hand with `clean` (Notes). The unit is skipped until the login exists, a failed run raises `SystemdUnitFailed`.
 - `minecraft.nix` provides the infrastructure of nix-minecraft and common `serverProperties`; the server instances (whitelist, motd, ports, JVM heap) are defined in the host, `hosts/NixOS-ServerGaming/minecraft.nix`.
 
 ## Contents
@@ -16,6 +17,7 @@ Game servers.
 | `countdown.html` | Page of the countdown (`@title@`, `@subtitle@`, `@target@`, `@start@`, `@doneText@` are replaced), fireworks on a canvas before the start and after the end. |
 | `countdown.nix` | Enable the countdown website on countdown.<domain>. |
 | `default.nix` | Imports the modules of this folder and defines the bundle option `nixos.server.game.enable`. |
+| `gogrepoc.nix` | Enable gogrepoc: downloads new and updated GOG installers (with DLCs, without extras) of the account. |
 | `minecraft.nix` | Enable Minecraft Server. |
 
 ## Options
@@ -29,6 +31,11 @@ Game servers.
 | `nixos.server.game.countdown.target` | string matching the ISO 8601 pattern |  | End of the countdown (ISO 8601 with time zone). |
 | `nixos.server.game.countdown.title` | string |  | Headline of the page. |
 | `nixos.server.game.enable` | boolean | `false` | Enable game modules bundle. |
+| `nixos.server.game.gogrepoc.directory` | string | `"/pool01/shares/games/GoG_Games"` (share path) | Folder with one subfolder per game. |
+| `nixos.server.game.gogrepoc.enable` | boolean | `false` | Enable gogrepoc: downloads new and updated GOG installers (with DLCs, without extras) of the account. Login once by hand (README). |
+| `nixos.server.game.gogrepoc.interval` | string | `"Sun 03:00"` | OnCalendar of the update. |
+| `nixos.server.game.gogrepoc.languages` | list of string | `[ "de" "en" ]` | Languages of the installers. |
+| `nixos.server.game.gogrepoc.os` | list of one of "windows", "linux", "mac" | `[ "windows" ]` | Operating systems of the installers. |
 | `nixos.server.game.minecraft.enable` | boolean | `false` | Enable Minecraft Server. |
 | `nixos.server.game.minecraft.serverProperties` | attribute set of anything | `{   accepts-transfers = false;   allow-flight = true;   a...` | Common server.properties for all instances, merged with the instance specific values in the host. |
 
@@ -36,6 +43,8 @@ Game servers.
 
 - The mods (BlueMap, Fabric API and the others) come from Modrinth as flake inputs `mc-<project>` in `flake.nix`, every one is linked as `mods/<project>.jar` into the instance `flolserver` in the host. The map is on `bluemap.<domain>`.
 - VanillaTweaks datapacks are not in the repo (only short-lived downloads, no redistribution): copy them once to `/srv/minecraft/<name>/world/datapacks/` and run `reload` in the console.
+- gogrepoc login, once and after an expired token (reCAPTCHA: open the shown URL in a browser, log in, paste the final URL): `sudo -u gogrepoc bash -c 'cd /pool01/applications/gogrepoc && gogrepoc login'`. The same `bash -c 'cd … && gogrepoc …'` runs every other command by hand.
+- Removing old versions and files outside the filters: `gogrepoc clean <directory> -dryrun` lists them, `gogrepoc clean <directory>` moves them to `<directory>/!orphaned`, check that folder, then delete it. Before the first `download`, compare with `gogrepoc download <directory> -skipextras -os windows -lang de en -dryrun`: a game folder named differently than gogrepoc expects would be downloaded completely again.
 - https://github.com/Infinidoge/nix-minecraft
 
 ### Managing the Minecraft servers

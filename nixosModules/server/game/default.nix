@@ -8,6 +8,7 @@
 {
   imports = [
     ./countdown.nix
+    ./gogrepoc.nix
     ./minecraft.nix
   ];
 

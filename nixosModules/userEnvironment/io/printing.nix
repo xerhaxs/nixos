@@ -7,10 +7,6 @@
 }:
 
 {
-  imports = [
-    ./sane-extra-config.nix
-  ];
-
   options.nixos = {
     userEnvironment.io.printing = {
       enable = lib.mkOption {
@@ -50,11 +46,6 @@
       openFirewall = false;
       extraBackends = [ pkgs.sane-airscan ];
       disabledDefaultBackends = [ "escl" ];
-      extraConfig."genesys" = ''
-        # Enable Canon 4400F
-        # Disabled to prevent possible physical damage due to overheating (#436)
-        usb 0x04a9 0x2228
-      '';
     };
 
     services.udev.packages = [ pkgs.sane-airscan ];

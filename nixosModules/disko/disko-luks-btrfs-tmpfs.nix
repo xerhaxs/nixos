@@ -376,13 +376,9 @@ in
     services.btrfs.autoScrub = {
       enable = true;
       interval = "monthly";
-      fileSystems = [
-        "/persistent"
-        "/secrets"
-        "/nix"
-        "/tmp"
-        "/swap"
-      ];
+      # All subvolumes (and a mirror disk) are one filesystem, a scrub of one mount point checks all
+      # of it. Several mount points start parallel scrubs, all but the first fail as already running.
+      fileSystems = [ "/nix" ];
     };
 
     disko.devices = {

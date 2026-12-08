@@ -9,6 +9,7 @@
   users.groups = {
     api.gid = 998;
     forgejo.gid = 976;
+    gogrepoc.gid = 544;
     grafana.gid = 972;
     hass.gid = 286;
     homebox.gid = 969;
@@ -40,6 +41,8 @@
     };
 
     forgejo.uid = 979;
+
+    gogrepoc.uid = 544;
 
     grafana.uid = 196;
 

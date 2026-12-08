@@ -138,8 +138,13 @@
     '';
 
     systemd.services.smb-recycle-clean = {
+      # Empties the recycle bins at the root of every share.
       script = ''
-        find ${config.nixos.server.fileshare.share.path} -type d -name ".recycle" -exec rm -rf {}/\* \;
+        for bin in ${config.nixos.server.fileshare.share.path}/*/.recycle; do
+          if [ -d "$bin" ]; then
+            find "$bin" -mindepth 1 -delete
+          fi
+        done
       '';
       serviceConfig.Type = "oneshot";
     };

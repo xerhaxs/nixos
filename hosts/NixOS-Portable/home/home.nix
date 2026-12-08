@@ -25,6 +25,7 @@
       blender.enable = true;
     };
     education = {
+      comaps.enable = true;
       kiwix.enable = true;
       stellarium.enable = true;
     };

@@ -70,7 +70,16 @@ in
         };
         tools = {
           comfyui.enable = true;
-          kiwix.enable = true;
+          # German only, about 30 GB; downloaded only by hand while online: sudo systemctl start kiwix-update
+          kiwix = {
+            enable = true;
+            zims = [
+              "gutenberg/gutenberg_de_all"
+              "ifixit/ifixit_de_all"
+              "wikipedia/wikipedia_de_all_nopic"
+              "wikipedia/wikipedia_de_medicine_maxi"
+            ];
+          };
           languagetool.enable = true;
           libretranslate.enable = true;
           ollama = {

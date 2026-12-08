@@ -9,6 +9,7 @@ How-to pages for setting up and maintaining the hosts and services that are not 
 | File | Description |
 |---|---|
 | [`disaster-recovery.md`](disaster-recovery.md) | Data classes, backup copies, keys to keep offline, recovery per scenario, restore tests. |
+| [`jellyfin.md`](jellyfin.md) | Jellyfin server settings, Live TV (German public broadcasters), Shield and desktop client settings for direct play with lossless audio, troubleshooting. |
 | [`keepassxc-ssh-agent.md`](keepassxc-ssh-agent.md) | SSH keys in KeePassXC: setup. |
 | [`mail-pgp-jmap.md`](mail-pgp-jmap.md) | OpenPGP with Stalwart (WKD, encryption at rest), GnuPG, Thunderbird, JMAP on the phone. |
 | [`microphone.md`](microphone.md) | Rode Procaster on a Behringer UMC22: hardware setup and the EasyEffects chain. |

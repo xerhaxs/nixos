@@ -88,6 +88,10 @@
       url = "github:freedomofpress/dangerzone/v0.11.0";
       flake = false;
     };
+    gogrepoc-src = {
+      url = "github:Kalanyr/gogrepoc";
+      flake = false;
+    };
     hyprgrass-src = {
       url = "github:horriblename/hyprgrass/8e605468cbf429791d61ddbfaeb14ff5e08fec3e";
       flake = false;

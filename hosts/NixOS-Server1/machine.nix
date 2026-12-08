@@ -52,6 +52,19 @@
         path = "/pool01/shares/jf/Dokumente/Wichtige Datein/*";
         signature = "*Phishing*";
       }
+      # Checked 08.12.2026: phishing mails in archived mail folders and Thunderbird profiles.
+      {
+        path = "/pool01/shares/*.sbd/*";
+        signature = "*Phishing*";
+      }
+      {
+        path = "/pool01/shares/*/ImapMail/*";
+        signature = "*Phishing*";
+      }
+      {
+        path = "/pool01/shares/*/cache2/entries/*";
+        signature = "*Phishing*";
+      }
     ];
   };
 }

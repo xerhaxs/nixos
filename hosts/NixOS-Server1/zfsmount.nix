@@ -51,6 +51,7 @@ in
       interval = "weekly";
     };
     # Snapshots of every dataset with com.sun:auto-snapshot=true (set once on pool01, inherited).
+    # Set to false on shares/games, shares/music and shares/video, their content can be downloaded again.
     autoSnapshot = {
       enable = true;
       daily = 7;

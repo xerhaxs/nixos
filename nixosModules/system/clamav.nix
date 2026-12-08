@@ -164,7 +164,8 @@ let
       # The stamps move once clamdscan finished (it printed its summary), also with unreadable files:
       # those are counted in clamav_scan_errors, and keeping the old stamp would rescan a growing set
       # of files every night (or repeat the full scan). Only a scan that did not run keeps them.
-      if (( ! full && files == 0 )) || grep -q '^Scanned files:' "$out"; then
+      # clamdscan has no "Scanned files:" line (only clamscan), its summary starts with this header.
+      if (( ! full && files == 0 )) || grep -q -- '-- SCAN SUMMARY --' "$out"; then
         if (( full )); then
           cp -p "${stamp}.new" ${fullStamp}
         fi

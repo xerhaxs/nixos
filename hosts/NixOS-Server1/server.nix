@@ -28,6 +28,8 @@
       share.enable = true;
       webdav.enable = true;
     };
+    # Windows installers in German and English, see nixosModules/server/game/README.md
+    game.gogrepoc.enable = true;
     management = {
       cockpit.enable = true;
       glance = {
@@ -64,7 +66,12 @@
     tools = {
       comfyui.enable = true;
       invidious.enable = true;
-      kiwix.enable = true;
+      kiwix = {
+        enable = true;
+        # OpenStreetMap of Germany (StreetZim); newer builds: https://archive.org/details/streetzim-germany
+        zimUrls.osm-germany = "https://archive.org/download/streetzim-germany/osm-germany-2026-10-23b.zim";
+        updateInterval = "monthly";
+      };
       languagetool.enable = true;
       libreddit.enable = true;
       libretranslate.enable = true;
