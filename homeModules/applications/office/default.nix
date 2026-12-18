@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./ausweisapp.nix
     ./financial.nix
     ./kile.nix
     ./kmymoney.nix
@@ -28,6 +29,7 @@
 
   config = lib.mkIf config.homeManager.applications.office.enable {
     homeManager.applications.office = {
+      ausweisapp.enable = true;
       financial.enable = true;
       kile.enable = true;
       kmymoney.enable = true;

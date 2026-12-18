@@ -1,0 +1,16 @@
+--- a/src/core/appearance.cpp
++++ b/src/core/appearance.cpp
+@@ -248,7 +248,12 @@
+ }
+ 
+ QPalette Appearance::BasePalette() const {
+-  if (EffectiveTheme() == ThemeMode_Dark) return DarkPalette();
++  // A desktop that is already dark (e.g. a Plasma colour scheme) keeps its own
++  // palette, the built-in dark one would replace the desktop's colours.
++  if (EffectiveTheme() == ThemeMode_Dark) {
++    if (IsDarkPalette(kDefaultPalette)) return kDefaultPalette;
++    return DarkPalette();
++  }
+ 
+   // The system palette is the right light base nearly always, and preserving
+   // it keeps the app looking native. The exception is a desktop that is

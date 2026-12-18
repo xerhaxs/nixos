@@ -82,6 +82,8 @@
 
         # Mullvad rejects port 53 to every address except its custom DNS 127.0.0.1, also inside the
         # tunnel, so recursion to the root servers fails. Forward over TLS (port 853) through the tunnel.
+        # Two providers: Mullvad's DNS was unreachable on 13.12.2026, without the root DNSKEY every
+        # signed answer turned bogus. Unbound uses whichever answers faster.
         forward-zone = lib.mkIf config.nixos.server.network.mullvad-server.enable [
           {
             name = ".";
@@ -89,6 +91,10 @@
             forward-addr = [
               "194.242.2.2@853#dns.mullvad.net"
               "2a07:e340::2@853#dns.mullvad.net"
+              "9.9.9.9@853#dns.quad9.net"
+              "149.112.112.112@853#dns.quad9.net"
+              "2620:fe::fe@853#dns.quad9.net"
+              "2620:fe::9@853#dns.quad9.net"
             ];
           }
         ];

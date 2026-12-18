@@ -15,6 +15,7 @@ System parts of the user environment on desktops: games, I/O, fonts, browser pol
 | [`game/`](game/README.md) | Gaming: Steam, Gamemode and Gamescope. |
 | [`io/`](io/README.md) | Input and output devices: audio, bluetooth, camera, input devices, printing and scanning. |
 | `appimage.nix` | Enable appimage. |
+| `ausweisapp.nix` | Open the firewall for AusweisApp (smartphone as card reader), together with the Home Manager module `homeManager.applications.office.ausweisapp`. |
 | `chromium-policies.nix` | Enable chromium-policies. |
 | `default.nix` | Imports the modules of this folder and defines the bundle option `nixos.userEnvironment.enable`. |
 | `fonts.nix` | Enable userEnvironment fonts. |
@@ -29,6 +30,7 @@ System parts of the user environment on desktops: games, I/O, fonts, browser pol
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `nixos.userEnvironment.appimage.enable` | boolean | `false` | Enable appimage. |
+| `nixos.userEnvironment.ausweisapp.enable` | boolean | `false` | Open the firewall for AusweisApp (smartphone as card reader). Only takes effect together with homeManager.applications.office.ausweisapp.enable, which also requires this option. |
 | `nixos.userEnvironment.chromium-policies.enable` | boolean | `false` | Enable chromium-policies. |
 | `nixos.userEnvironment.enable` | boolean | `false` | Enable userEnvironment modules bundle. |
 | `nixos.userEnvironment.fonts.enable` | boolean | `false` | Enable userEnvironment fonts. |

@@ -25,7 +25,7 @@ Media players, recording, RSS and download tools.
 | `mpv.nix` | Enable mpv. |
 | `obs-studio.nix` | Enable OBS Studio with Plugins. |
 | `vlc.nix` | Enable vlc. |
-| `yt-dlp.nix` | Enable yt-dlp. |
+| `yt-dlp.nix` | Enable yt-dlp, reads cookies (logins) from the LibreWolf profile. |
 
 ## Options
 

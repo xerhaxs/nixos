@@ -81,7 +81,7 @@ let
 
       set +e
       if (( full )); then
-        clamdscan --multiscan --fdpass --infected --allmatch ${lib.escapeShellArgs clamav.scanner.scanDirectories} | tee "$out"
+        clamdscan --multiscan --fdpass --infected --allmatch ${lib.escapeShellArgs clamav.scanner.scanDirectories} 2>&1 | tee "$out"
         rc=''${PIPESTATUS[0]}
         files=0
       else
@@ -91,15 +91,24 @@ let
         files=$(tr -cd '\0' < "$list" | wc -c)
         rc=0
         if (( files > 0 )); then
-          xargs -0 -r clamdscan --multiscan --fdpass --infected --allmatch < "$list" | tee "$out"
+          xargs -0 -r clamdscan --multiscan --fdpass --infected --allmatch < "$list" 2>&1 | tee "$out"
           # xargs only reports 123 for any failed batch, the summaries tell found (1) from error (2).
           (( PIPESTATUS[0] > 123 )) && rc=2
         fi
       fi
       set -e
 
-      errors=$(sed -n 's/^Total errors: //p' "$out" | awk '{ n += $1 } END { print n + 0 }')
-      if (( ! full && rc == 0 )); then
+      # Files deleted between listing and scanning (temp files of running services, e.g. Jellyfin's
+      # thumbnails in its private /tmp) are no errors.
+      vanished=0
+      while IFS= read -r path; do
+        if [[ ! -e $path ]]; then
+          vanished=$(( vanished + 1 ))
+        fi
+      done < <(sed -n "s/^ERROR: Can't access file //p" "$out")
+      errors=$(sed -n 's/^Total errors: //p' "$out" | awk -v v="$vanished" '{ n += $1 } END { n -= v; print (n > 0 ? n : 0) }')
+      if grep -q -- '-- SCAN SUMMARY --' "$out" && (( full || rc == 0 )); then
+        rc=0
         if (( errors > 0 )); then
           rc=2
         elif grep -q ' FOUND$' "$out"; then

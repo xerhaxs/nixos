@@ -1,4 +1,11 @@
 inputs: final: prev: {
+  # Since 1.4.7 Clementine replaces the palette with a built-in dark one whenever the desktop is dark,
+  # Plasma colour schemes (Catppuccin) are lost. The patch keeps a palette that is already dark
+  # (docs/workarounds.md).
+  clementine = prev.clementine.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./clementine/system-dark-palette.patch ];
+  });
+
   dangerzone = final.callPackage ./dangerzone/package.nix { src = inputs.dangerzone; };
 
   gogrepoc = final.callPackage ./gogrepoc/package.nix { src = inputs.gogrepoc-src; };

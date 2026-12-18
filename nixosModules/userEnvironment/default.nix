@@ -11,6 +11,7 @@
     ./io
 
     ./appimage.nix
+    ./ausweisapp.nix
     ./chromium-policies.nix
     ./fonts.nix
     ./kdeconnect.nix
@@ -37,6 +38,7 @@
       io.enable = true;
 
       appimage.enable = true;
+      ausweisapp.enable = true;
       chromium-policies.enable = true;
       fonts.enable = true;
       kdeconnect.enable = true;

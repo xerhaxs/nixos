@@ -7,6 +7,8 @@ System wide theme (Catppuccin).
 ## How it works
 
 - Accent and flavor are set per host (`nixos.theme.catppuccin`).
+- Icon, GTK, KDE, Kvantum and cursor themes are only installed with `nixos.desktop.enable`, servers only get the Catppuccin console and boot themes.
+- Papirus comes from `catppuccin-papirus-folders` alone (it contains the whole theme); `papirus-icon-theme` next to it would double every icon in `system-path`.
 
 ## Contents
 
