@@ -43,7 +43,6 @@ python3Packages.buildPythonApplication rec {
   dependencies = with python3Packages; [
     click
     colorama
-    markdown
     packaging
     platformdirs
     pymupdf
@@ -54,6 +53,8 @@ python3Packages.buildPythonApplication rec {
   ];
 
   pythonRelaxDeps = true;
+  # PyPI splits PySide6 into wheels, nixpkgs has it as one package (pyside6 above).
+  pythonRemoveDeps = [ "PySide6-Essentials" ];
 
   postInstall = ''
     install -d $out/share/dangerzone/vendor

@@ -1,4 +1,4 @@
 {
-  "comfyui": "docker.io/yanwk/comfyui-boot:xpu-20261012@sha256:310bc8d9c6ba4e688d33ddae0edaf14018a012e39977f21cf5f842b93a18d75f",
+  "comfyui": "docker.io/yanwk/comfyui-boot:xpu-20261215@sha256:77ed412377c33027b9b35a0fd1a60e8882130820c0e77d7da2d4bf7b7b2beb98",
   "networking-toolbox": "docker.io/lissy93/networking-toolbox:latest@sha256:c85cfbf1267e4d48ca6f5cfc4e019049c8a075ce0cd757fc01e22338e484e132"
 }

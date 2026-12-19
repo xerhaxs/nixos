@@ -35,7 +35,6 @@
     programs.virt-manager.enable = true;
 
     environment.systemPackages = with pkgs; [
-      bridge-utils
       dnsmasq
       ebtables
       iptables

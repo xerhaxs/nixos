@@ -41,7 +41,7 @@ Game servers.
 
 ## Notes
 
-- The mods (BlueMap, Fabric API and the others) come from Modrinth as flake inputs `mc-<project>` in `flake.nix`, every one is linked as `mods/<project>.jar` into the instance `flolserver` in the host. The map is on `bluemap.<domain>`.
+- The mods (BlueMap, Fabric API and the others) come from Modrinth as flake inputs `mc-<project>` in `flake.nix`, every one is linked as `mods/<project>.jar` into the instance `flolserver` in the host. The map is on `bluemap.<domain>`. spark measures lag: `spark tps`, `spark health`, `spark profiler start` and after a few minutes `spark profiler stop` (prints a link to the report on spark.lucko.me) in the console or as op.
 - VanillaTweaks datapacks are not in the repo (only short-lived downloads, no redistribution): copy them once to `/srv/minecraft/<name>/world/datapacks/` and run `reload` in the console.
 - gogrepoc login, once and after an expired token (reCAPTCHA: open the shown URL in a browser, log in, paste the final URL): `sudo -u gogrepoc bash -c 'cd /pool01/applications/gogrepoc && gogrepoc login'`. The same `bash -c 'cd … && gogrepoc …'` runs every other command by hand.
 - Removing old versions and files outside the filters: `gogrepoc clean <directory> -dryrun` lists them, `gogrepoc clean <directory>` moves them to `<directory>/!orphaned`, check that folder, then delete it. Before the first `download`, compare with `gogrepoc download <directory> -skipextras -os windows -lang de en -dryrun`: a game folder named differently than gogrepoc expects would be downloaded completely again.

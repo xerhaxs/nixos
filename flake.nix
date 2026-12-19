@@ -85,7 +85,7 @@
       flake = false;
     };
     dangerzone = {
-      url = "github:freedomofpress/dangerzone/v0.11.0";
+      url = "github:freedomofpress/dangerzone/v0.11.2";
       flake = false;
     };
     gogrepoc-src = {
@@ -151,6 +151,10 @@
       url = "https://cdn.modrinth.com/data/xGdtZczs/versions/pA7tHJZE/polymer-bundled-0.18.7%2B26.3.jar";
       flake = false;
     };
+    mc-spark = {
+      url = "https://cdn.modrinth.com/data/l6YH9Als/versions/9no1HuPN/spark-1.10.199-fabric.jar";
+      flake = false;
+    };
     mc-tabtps = {
       url = "https://cdn.modrinth.com/data/cUhi3iB2/versions/prer9z2m/tabtps-fabric-mc26.3-1.4.3.jar";
       flake = false;
@@ -164,7 +168,7 @@
       flake = false;
     };
     weishaupt-webif-api-src = {
-      url = "https://files.pythonhosted.org/packages/source/w/weishaupt_webif_api/weishaupt_webif_api-0.1.4.tar.gz";
+      url = "https://files.pythonhosted.org/packages/source/w/weishaupt_webif_api/weishaupt_webif_api-0.1.5.tar.gz";
       flake = false;
     };
     wf-touch-src = {

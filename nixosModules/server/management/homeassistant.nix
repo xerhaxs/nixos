@@ -57,11 +57,6 @@ let
     version = "unstable";
     src = weishaupt-modbus;
 
-    postPatch = ''
-      find . -type f -name '*.py' -exec sed -i \
-        's/from config\.custom_components\.weishaupt_modbus\./from ./g' {} +
-    '';
-
     dependencies =
       (with haPython; [
         aiofiles
@@ -69,6 +64,7 @@ let
         pymodbus
         matplotlib
         httpx
+        modbus-connection
         pygal
         scipy
       ])

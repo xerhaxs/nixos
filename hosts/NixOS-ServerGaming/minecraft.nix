@@ -23,7 +23,8 @@ in
       enable = true;
       autoStart = true;
       openFirewall = true;
-      jvmOpts = "-Xmx12288M -Dlog4j2.formatMsgNoLookups=true";
+      # ServerGaming has about 11 GB RAM, the rest is left for the JVM itself, BlueMap and the system.
+      jvmOpts = "-Xmx8192M -Dlog4j2.formatMsgNoLookups=true";
       # nix-minecraft picks Java 21, Minecraft 26.3 needs 25 (class file version 69).
       package = pkgs.fabricServers.fabric-26_3.override { jre_headless = pkgs.jdk25_headless; };
       symlinks = mods;
@@ -69,6 +70,7 @@ in
         CreepyLegion = "ec07f39a-e098-4e1a-87ef-1a1004295f67";
         Its_Buck = "54349426-e1a9-4ca1-bc79-ea366510aaf6";
         runoversquirrel = "f15cacc8-0441-4a23-860a-d4323770bc2c";
+        Rokenisdodelijk = "82a76102-e1df-4a60-b2de-b8280ec34f78";
       };
       operators = {
         Sir_Morton = "23691673-affb-4770-8e8d-c08346711c95";
@@ -80,6 +82,10 @@ in
         query-port = 25565;
         server-port = 25565;
         simulation-distance = 8;
+        # 32 kept up to 4225 chunks per player loaded and sent, ticks spiked to 270 ms (19.12.2026).
+        view-distance = 12;
+        # Saves chunks off the main thread; a crash can lose the last seconds of chunk changes.
+        sync-chunk-writes = false;
       };
     };
 
