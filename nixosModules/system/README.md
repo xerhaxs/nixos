@@ -22,7 +22,7 @@ Base system: boot, users, networking, security, secrets, backups, monitoring and
 |---|---|
 | `boot.nix` | Set boot options. |
 | `bootloader.nix` | Enable Bootloader. |
-| `clamav.nix` | Enable ClamAV virus scanner (nightly scan of new files, monthly full scan, on-access scan of downloads on clients, findings as Prometheus metrics, see `docs/updates-and-vulnerabilities.md`). |
+| `clamav.nix` | Enable ClamAV virus scanner (nightly scan of new files, monthly full scan on servers, on-access scan of downloads on clients, findings as Prometheus metrics, see `docs/updates-and-vulnerabilities.md`). |
 | `cron.nix` | Enable cron service and the hourly Back In Time job of `dailyProfile`. |
 | `dbus.nix` | Enable dbus. |
 | `default.nix` | Imports the modules of this folder and defines the bundle option `nixos.system.enable`. |
@@ -75,6 +75,7 @@ Base system: boot, users, networking, security, secrets, backups, monitoring and
 | `nixos.system.clamav.enable` | boolean | `false` | Enable ClamAV virus scanner. |
 | `nixos.system.clamav.excludePaths` | list of string | `[ ]` | Regular expressions of paths that are not scanned (ExcludePath). |
 | `nixos.system.clamav.extraScanDirectories` | list of string | `[ ]` | Additional directories of the nightly scan (user data, shares, uploads). |
+| `nixos.system.clamav.fullScan` | boolean | `!config.nixos.desktop.enable` | Monthly full scan on fullScanDay (with catch-up). Without it the nightly scan only checks new and changed files, a full scan runs on the first run or by hand (sudo clamdscan-metrics full). Off on clients: a full scan of their data takes hours and occupies clamd, meanwhile the on-access scan blocks files in the download directory. |
 | `nixos.system.clamav.fullScanDay` | integer between 1 and 28 (both inclusive) | `1` | Day of the month with a full scan, the other nights only scan new and changed files. A host that was off that night catches up once the last full scan is older than 31 days. |
 | `nixos.system.clamav.maxThreads` | positive integer, meaning >0 | `2` | Scan threads of clamd (cores used), clamd also runs with the lowest CPU and IO priority. |
 | `nixos.system.clamav.onAccess.enable` | boolean | `config.nixos.desktop.enable` | Scan files in the listed directories when they are opened and block infected ones. clamd then runs permanently, otherwise only for the nightly scan. |

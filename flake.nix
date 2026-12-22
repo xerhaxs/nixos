@@ -123,6 +123,10 @@
       url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/Zns5SSRA/fabric-api-0.166.2%2B26.3.jar";
       flake = false;
     };
+    mc-ferrite-core = {
+      url = "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar";
+      flake = false;
+    };
     mc-happy-ghast-stopper = {
       url = "https://cdn.modrinth.com/data/LnG7iWcI/versions/qITVihgn/Happy_Ghast_Stopper_Mod.jar";
       flake = false;
@@ -133,6 +137,10 @@
     };
     mc-jei = {
       url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Zebwcvua/jei-26.3-fabric-31.14.0.72.jar";
+      flake = false;
+    };
+    mc-krypton = {
+      url = "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar";
       flake = false;
     };
     mc-lithium = {

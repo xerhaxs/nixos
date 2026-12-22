@@ -22,13 +22,24 @@ let
   # Bash pattern for [[ == ]]: everything quoted except `*`.
   globPattern = glob: lib.concatStringsSep "*" (map lib.escapeShellArg (lib.splitString "*" glob));
 
+  # --multiscan fills every clamd thread; with the on-access scan the scan sends one file at a time,
+  # otherwise opening a file in the download directory waits until the scan is done.
+  clamdscanArgs = lib.escapeShellArgs (
+    lib.optional (!cfg.onAccess.enable) "--multiscan"
+    ++ [
+      "--fdpass"
+      "--infected"
+      "--allmatch"
+    ]
+  );
+
   excludes = pkgs.writeText "clamav-excludes" (
     lib.concatStringsSep "\n" clamav.daemon.settings.ExcludePath + "\n"
   );
 
   # Daily only new and changed files (ctime, so copies with an old mtime count as well), a full scan
-  # on cfg.fullScanDay, without a stamp or when the last one is older than 31 days. Summary and
-  # findings go to the node exporter.
+  # without a stamp and, with cfg.fullScan, on cfg.fullScanDay or when the last one is older than
+  # 31 days. Summary and findings go to the node exporter.
   scan = pkgs.writeShellApplication {
     name = "clamdscan-metrics";
     runtimeInputs = [
@@ -55,12 +66,16 @@ let
         touch -r ${stamp} ${fullStamp}
       fi
 
-      # Full scan: by hand, on the first run, on cfg.fullScanDay, or as catch-up for a host that was off
-      # that day (last full scan older than 31 days, at most one attempt per week if it keeps failing).
+      # Full scan: by hand, on the first run, and with cfg.fullScan on cfg.fullScanDay or as catch-up
+      # for a host that was off that day (last full scan older than 31 days, at most one attempt per
+      # week if it keeps failing).
+      scheduled=${if cfg.fullScan then "1" else "0"}
       full=0
-      if [[ ''${1:-} == full || ! -e ${stamp} || $(date +%-d) == ${toString cfg.fullScanDay} ]]; then
+      if [[ ''${1:-} == full || ! -e ${stamp} ]]; then
         full=1
-      elif [[ -n $(find ${fullStamp} -mtime +31) ]] \
+      elif (( scheduled )) && [[ $(date +%-d) == ${toString cfg.fullScanDay} ]]; then
+        full=1
+      elif (( scheduled )) && [[ -n $(find ${fullStamp} -mtime +31) ]] \
         && [[ ! -e ${fullAttempt} || -n $(find ${fullAttempt} -mtime +6) ]]; then
         full=1
       fi
@@ -81,7 +96,7 @@ let
 
       set +e
       if (( full )); then
-        clamdscan --multiscan --fdpass --infected --allmatch ${lib.escapeShellArgs clamav.scanner.scanDirectories} 2>&1 | tee "$out"
+        clamdscan ${clamdscanArgs} ${lib.escapeShellArgs clamav.scanner.scanDirectories} 2>&1 | tee "$out"
         rc=''${PIPESTATUS[0]}
         files=0
       else
@@ -91,7 +106,7 @@ let
         files=$(tr -cd '\0' < "$list" | wc -c)
         rc=0
         if (( files > 0 )); then
-          xargs -0 -r clamdscan --multiscan --fdpass --infected --allmatch < "$list" 2>&1 | tee "$out"
+          xargs -0 -r clamdscan ${clamdscanArgs} < "$list" 2>&1 | tee "$out"
           # xargs only reports 123 for any failed batch, the summaries tell found (1) from error (2).
           (( PIPESTATUS[0] > 123 )) && rc=2
         fi
@@ -241,6 +256,13 @@ in
         description = "Findings checked by hand (path and signature). They stay in the findings list but leave the metrics, the dashboard and the alert MalwareFound; new findings in the same files still show up.";
       };
 
+      fullScan = lib.mkOption {
+        type = lib.types.bool;
+        default = !config.nixos.desktop.enable;
+        defaultText = lib.literalExpression "!config.nixos.desktop.enable";
+        description = "Monthly full scan on fullScanDay (with catch-up). Without it the nightly scan only checks new and changed files, a full scan runs on the first run or by hand (sudo clamdscan-metrics full). Off on clients: a full scan of their data takes hours and occupies clamd, meanwhile the on-access scan blocks files in the download directory.";
+      };
+
       fullScanDay = lib.mkOption {
         type = lib.types.ints.between 1 28;
         default = 1;
@@ -355,7 +377,8 @@ in
       IOSchedulingClass = "idle";
     };
 
-    # Clients are often off at 04:00, the missed scan runs after the next boot.
+    # Catches up after a standby. Not after a boot: with impermanence the timer stamp
+    # (/var/lib/systemd/timers) is on tmpfs, the next run at 04:00 covers every change since the last scan.
     systemd.timers.clamdscan.timerConfig.Persistent = true;
 
     environment.persistence."/persistent" = lib.mkIf config.nixos.disko.disko-luks-btrfs-tmpfs.enable {

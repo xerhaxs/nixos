@@ -429,6 +429,18 @@
         "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/Zns5SSRA/fabric-api-0.166.2%2B26.3.jar"
       }
     },
+    "mc-ferrite-core": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-O3Io3FwxmBUDEdqjpSy6tkVzhpDEmNm2dSCg8ODEfaA=",
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+      }
+    },
     "mc-happy-ghast-stopper": {
       "flake": false,
       "locked": {
@@ -463,6 +475,18 @@
       "original": {
         "type": "file",
         "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Zebwcvua/jei-26.3-fabric-31.14.0.72.jar"
+      }
+    },
+    "mc-krypton": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-Wca4diaXWHaK0UP0DFpSied7lXnaf++1lXA3bNtYpw0=",
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar"
       }
     },
     "mc-lithium": {
@@ -829,9 +853,11 @@
         "mc-bluemap": "mc-bluemap",
         "mc-chunky": "mc-chunky",
         "mc-fabric-api": "mc-fabric-api",
+        "mc-ferrite-core": "mc-ferrite-core",
         "mc-happy-ghast-stopper": "mc-happy-ghast-stopper",
         "mc-inventory-essentials": "mc-inventory-essentials",
         "mc-jei": "mc-jei",
+        "mc-krypton": "mc-krypton",
         "mc-lithium": "mc-lithium",
         "mc-luckperms": "mc-luckperms",
         "mc-mezzconfig": "mc-mezzconfig",

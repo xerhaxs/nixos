@@ -24,7 +24,17 @@ in
       autoStart = true;
       openFirewall = true;
       # ServerGaming has about 11 GB RAM, the rest is left for the JVM itself, BlueMap and the system.
-      jvmOpts = "-Xmx8192M -Dlog4j2.formatMsgNoLookups=true";
+      # ZGC (generational in Java 25) pauses for well under a millisecond; G1 paused the server thread
+      # for 140 ms by default and 240 ms with Aikar's flags (19.12.2026).
+      jvmOpts = lib.concatStringsSep " " [
+        "-Xms8192M"
+        "-Xmx8192M"
+        "-XX:+UseZGC"
+        "-XX:+AlwaysPreTouch"
+        "-XX:+DisableExplicitGC"
+        "-XX:+PerfDisableSharedMem"
+        "-Dlog4j2.formatMsgNoLookups=true"
+      ];
       # nix-minecraft picks Java 21, Minecraft 26.3 needs 25 (class file version 69).
       package = pkgs.fabricServers.fabric-26_3.override { jre_headless = pkgs.jdk25_headless; };
       symlinks = mods;
@@ -71,8 +81,11 @@ in
         Its_Buck = "54349426-e1a9-4ca1-bc79-ea366510aaf6";
         runoversquirrel = "f15cacc8-0441-4a23-860a-d4323770bc2c";
         Rokenisdodelijk = "82a76102-e1df-4a60-b2de-b8280ec34f78";
+        QuackieDucky = "09c352a8-d97f-4dba-89e1-9a105ee5a4bd";
+        "21_shooze" = "ca4691f3-9ad0-46e8-b2b8-931b45e61f04";
       };
       operators = {
+        FaL4Fl = "8d385243-ee7c-4a95-88f0-f1243d528b7d";
         Sir_Morton = "23691673-affb-4770-8e8d-c08346711c95";
       };
       serverProperties = defaults // {
@@ -81,7 +94,9 @@ in
         motd = "§4§lWillkommen auf KSLEPMHH-Flolserver§r\n§a§k****§6 Für eine sozialistische Weltrevolution\! §a§k****";
         query-port = 25565;
         server-port = 25565;
-        simulation-distance = 8;
+        # Mobs (52 %) and chunk ticks (30 %) filled the tick with 4 players at 8 (19.12.2026); 4 keeps
+        # 81 chunks per player simulated instead of 289.
+        simulation-distance = 4;
         # 32 kept up to 4225 chunks per player loaded and sent, ticks spiked to 270 ms (19.12.2026).
         view-distance = 12;
         # Saves chunks off the main thread; a crash can lose the last seconds of chunk changes.
