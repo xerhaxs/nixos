@@ -27,13 +27,14 @@ Dashboard > Live TV:
 |---|---|
 | Tuner devices > + > M3U Tuner | `https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_germany.m3u8` (free channels only: Das Erste, ZDF, 3sat, arte, ARD alpha, KiKA, ONE, phoenix, ZDFinfo, ZDFneo, tagesschau24, the regional channels, Welt, DELUXE MUSIC) |
 | TV guide data > + > XMLTV | `https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz` (about four days ahead, rebuilt daily) |
-| Live TV settings > Days of guide data | 1. Jellyfin parses the XMLTV file again for every channel and day; with 7 days the refresh needed tens of GB. |
+| Live TV settings > Days of guide data | 1, set before adding the XMLTV source. Jellyfin parses the XMLTV file again for every channel and day; with 7 days the refresh needed tens of GB, with 1 day it takes seconds and stays below 1 GB (24.12.2026). |
 | TV guide data > Map channels | Channels whose IDs differ (playlist `DasErste.de`, guide `Das.Erste.de`) are mapped by hand; the guide has one entry per regional broadcaster (`NDR.de`, `BR.de`, …). |
 
-- Almost all public channels are geoblocked to Germany. The Mullvad exit of Server1 must be in Germany: `ssh -t admin@NixOS-Server1 'sudo mullvad relay set location de'`. The relay is not set by NixOS, the choice survives deploys and reboots. tagesschau24, Welt and DELUXE MUSIC work from any country.
-- Check a stream from the server: `ssh admin@NixOS-Server1 'curl -s -o /dev/null -w "%{http_code}\n" https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8'`. `200` works; `302` to "Access denied for this country" or `403` means the exit is outside Germany. In the client this shows as "Playback failed due to a fatal player error".
-- Private channels (RTL, ProSieben, Sat.1) are not free to stream and are not in the playlist.
-- Recordings land on `pool01`, mind the free space.
+- Almost all public channels are geoblocked to Germany. The Mullvad exit of Server1 must be in Germany: `ssh -t admin@NixOS-Server1 'sudo mullvad relay set location de'`. The relay is not set by NixOS, the choice survives deploys and reboots, but a manual change sticks as well (found on `country se` on 24.12.2026). Check with `ssh admin@NixOS-Server1 'mullvad relay get'`. tagesschau24, Welt and DELUXE MUSIC work from any country. The German exit reaches the full speed of the line with several connections (166 Mbit/s, 24.12.2026).
+- Check a stream from the server: `ssh admin@NixOS-Server1 'curl -s -o /dev/null -w "%{http_code}\n" https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8'`. `200` works; `302` to the international version (`/int/`) or `403` means the exit is outside Germany. In the client this shows as "Playback failed due to a fatal player error".
+- No sound on most channels (Jellyfin 12): the public broadcasters deliver the audio as a separate HLS playlist (`EXT-X-MEDIA TYPE=AUDIO`). Since 12.0 (jellyfin/jellyfin#17768) the server remuxes M3U channels instead of letting the client play them directly, and the remux drops that audio track: picture without sound, also in recordings. With sound: arte, SR, tagesschau24, Welt. Without: Das Erste, ZDF, 3sat, Phoenix, KiKA, ONE, ARD alpha, ZDFinfo, ZDFneo, the regional channels and DELUXE MUSIC. Decision 24.12.2026: wait for a fix in Jellyfin (bug report in TODO 15.16), no own remuxer in front. Which channels carry the audio separately: their `master.m3u8` contains `TYPE=AUDIO`.
+- Private channels (RTL, ProSieben, Sat.1) are not free to stream and are not in the playlist. Their apps (RTL+, Joyn) use DRM; a legal way into Jellyfin needs a broadcast tuner (cable or satellite, e.g. SAT>IP or HDHomeRun).
+- Recordings land on `pool01`, mind the free space. Jellyfin only sees `video`, `music` and `photo` (sandbox, `serviceAccess`), the recording folder has to be below one of them (in use: `video/Fernsehen Downloads`).
 
 ## Clients
 
