@@ -7,56 +7,21 @@
 }:
 
 let
-  shareDirs = [
-    {
-      path = "${config.nixos.server.fileshare.share.path}/jf";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/meli";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/video";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/photo";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/music";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/document";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/games";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-    {
-      path = "${config.nixos.server.fileshare.share.path}/backup";
-      owner = "root";
-      group = "share";
-      mode = "0770";
-    }
-  ];
+  cfg = config.nixos.server.fileshare.share;
+
+  # Personal data and backups belong to share (jf, meli, Syncthing, admin), the media folders to
+  # media (Jellyfin, SABnzbd, the *arr services), the game installers to games (gogrepoc). setgid:
+  # new files keep the group of the folder.
+  shareDirs = {
+    backup = "share";
+    document = "share";
+    games = "games";
+    jf = "share";
+    meli = "share";
+    music = "media";
+    photo = "media";
+    video = "media";
+  };
 in
 
 {
@@ -74,16 +39,30 @@ in
         example = "/srv/share";
         description = "Set share path.";
       };
+      serviceAccess = lib.mkOption {
+        type = lib.types.functionTo (lib.types.attrsOf lib.types.anything);
+        readOnly = true;
+        default = dirs: {
+          TemporaryFileSystem = "${cfg.path}:ro";
+          BindPaths = map (dir: "${cfg.path}/${dir}") dirs;
+        };
+        defaultText = lib.literalExpression ''dirs: { TemporaryFileSystem = "<path>:ro"; BindPaths = <path>/<dir>; }'';
+        description = "serviceConfig that shows a service only the listed folders of the share path (serviceConfig = serviceAccess [ \"video\" ] // { ... }), the group permissions still apply inside.";
+      };
     };
   };
 
-  config = lib.mkIf config.nixos.server.fileshare.share.enable {
-    systemd.tmpfiles.rules = map (d: "d ${d.path} ${d.mode} ${d.owner} ${d.group} -") shareDirs;
+  config = lib.mkIf cfg.enable {
+    systemd.tmpfiles.rules = lib.mapAttrsToList (
+      dir: group: "d ${cfg.path}/${dir} 2770 root ${group} -"
+    ) shareDirs;
 
     users.groups = {
+      api = { };
+      games = { };
+      media = { };
       share = { };
       tmjf = { };
-      api = { };
     };
 
     # On a host where jf is the login user (portable host) the share groups are added to that user.
@@ -92,6 +71,8 @@ in
         if userName == "jf" then
           {
             extraGroups = [
+              "games"
+              "media"
               "share"
               "tmjf"
             ];
@@ -100,12 +81,20 @@ in
           {
             isSystemUser = true;
             group = "share";
-            extraGroups = [ "tmjf" ];
+            extraGroups = [
+              "games"
+              "media"
+              "tmjf"
+            ];
           };
       meli = {
         isSystemUser = true;
         group = "share";
-        extraGroups = [ "tmjf" ];
+        extraGroups = [
+          "games"
+          "media"
+          "tmjf"
+        ];
       };
     };
   };

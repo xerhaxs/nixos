@@ -41,7 +41,16 @@
       dataDir = "${config.nixos.server.dataDir}/lidarr";
     };
 
-    systemd.services.lidarr.serviceConfig.UMask = "0007";
+    # Downloads arrive in the video share (SABnzbd), the library is the music share.
+    systemd.services.lidarr.serviceConfig =
+      config.nixos.system.hardening.unitHardening
+      // config.nixos.server.fileshare.share.serviceAccess [
+        "music"
+        "video"
+      ]
+      // {
+        UMask = "0007";
+      };
 
     services.nginx = {
       virtualHosts = {

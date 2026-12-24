@@ -319,14 +319,20 @@
       mode = "0755";
       text = ''
         #!/bin/sh
-        chgrp -R share "$1"
+        chgrp -R media "$1"
         chmod -R g+rw "$1"
       '';
     };
 
-    systemd.services.sabnzbd.serviceConfig = {
-      UMask = "0007";
-    };
+    # SABnzbd unpacks files from the internet, it only sees the video share. chmod on the setgid
+    # folders of the script passes the setgid bit, RestrictSUIDSGID would refuse it.
+    systemd.services.sabnzbd.serviceConfig =
+      config.nixos.system.hardening.unitHardening
+      // config.nixos.server.fileshare.share.serviceAccess [ "video" ]
+      // {
+        RestrictSUIDSGID = false;
+        UMask = "0007";
+      };
 
     services.nginx = {
       virtualHosts = {

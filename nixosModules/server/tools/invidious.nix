@@ -20,6 +20,7 @@
   config = lib.mkIf config.nixos.server.tools.invidious.enable {
     services.invidious = {
       enable = true;
+      address = "127.0.0.1";
       port = 3000;
       domain = "invidious.${config.nixos.server.network.nginx.domain}";
       settings = {

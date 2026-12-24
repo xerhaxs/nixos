@@ -113,6 +113,7 @@ Base system: boot, users, networking, security, secrets, backups, monitoring and
 | `nixos.system.locals.local` | string | `"de_DE.UTF-8"` |  |
 | `nixos.system.locals.timezone` | anything | `"Europe/Berlin"` |  |
 | `nixos.system.monitoring-agent.enable` | boolean | `false` | Export metrics (prometheus exporters). |
+| `nixos.system.monitoring-agent.localOnly` | boolean | `remote.enable || NixOS-Server1 || config.nixos.system.networking.vps` | Exporters listen on 127.0.0.1 only, no firewall rule for the scrapers: on NixOS-Server1 (scrapes itself) and on the VPS (only reachable over remote). |
 | `nixos.system.monitoring-agent.remote.caCertificate` | path | `./monitoring-ca.pem` | CA that signs the client certificate of NixOS-Server1 (public, the key stays offline). |
 | `nixos.system.monitoring-agent.remote.enable` | boolean | `false` | For hosts outside the LAN (VPS): the exporters listen on 127.0.0.1 only, nginx serves them over HTTPS on remote.hostName and only to a client certificate signed by remote.caCertificate. |
 | `nixos.system.monitoring-agent.remote.hostName` | string | `"metrics-<host without NixOS->.${config.nixos.site.domain}"` | Name of the metrics vhost (certificate by DNS-01, no DNS record needed). |
@@ -122,6 +123,8 @@ Base system: boot, users, networking, security, secrets, backups, monitoring and
 | `nixos.system.networking.blocklists.urls` | list of string | `[ "adobe" "malware" "phishing" "ransomware" "scam" "stevenBlack" "tiktok" "tracking" ]` (TV lists only in Pi-hole) | Names of the blocklists to use. |
 | `nixos.system.networking.dnssec` | boolean | `config.nixos.desktop.enable` | Validate DNSSEC in systemd-resolved (allow-downgrade). |
 | `nixos.system.networking.enable` | boolean | `false` | Enable networking and network config. |
+| `nixos.system.networking.lan.allowedTCPPorts` | list of 16 bit unsigned integer; between 0 and 65535 (both inclusive) | `[ ]` | TCP ports opened only for the IPv4 subnet of the home LAN (closed in foreign networks). |
+| `nixos.system.networking.lan.allowedUDPPorts` | list of 16 bit unsigned integer; between 0 and 65535 (both inclusive) | `[ ]` | UDP ports opened only for the IPv4 subnet of the home LAN (closed in foreign networks). |
 | `nixos.system.networking.lan.enable` | boolean | `true` | Host is part of the home LAN (gateway, nameservers and local host entries). |
 | `nixos.system.networking.lan.gateway` | string | `"10.75.0.1"` | IPv4 gateway of the home LAN. |
 | `nixos.system.networking.lan.gateway6` | string | `"fe80::1"` | IPv6 gateway of the home LAN. |
@@ -134,6 +137,7 @@ Base system: boot, users, networking, security, secrets, backups, monitoring and
 | `nixos.system.networking.macRandomization.wifi` | boolean | `false` | Random MAC address for every wifi connection (home networks keep the permanent one). |
 | `nixos.system.networking.networkmanager.enable` | boolean | `true` | Use NetworkManager to manage network connections. |
 | `nixos.system.networking.privateDns` | boolean | `false` | Ignore the DNS servers of the networks (DHCP) and use Quad9, then Cloudflare, with DNS over TLS (strict), the local blocklists still apply. Captive portals need a manual workaround. |
+| `nixos.system.networking.vps` | boolean | `false` | Host is a VPS outside the LAN (set by hosts/vps-uplink.nix). |
 | `nixos.system.networking.wifi.enable` | boolean | `false` | Provide the wifi networks from sops (secret wifi) as read-only NetworkManager profiles. |
 | `nixos.system.networking.wifi.homeNetworks` | list of string | `[   "HOME" ]` | Networks of the sops wifi profiles which use the permanent MAC address (same MAC and DHCP lease on every boot). |
 | `nixos.system.networking.wifi.networks` | attribute set of signed integer | `{   HOME = 10; }` | Network name -> autoconnect priority. The sops secret wifi contains ENV_<NAME>_SSID and ENV_<NAME>_PSK for each network. |
@@ -173,7 +177,7 @@ Base system: boot, users, networking, security, secrets, backups, monitoring and
 | `nixos.system.sops.file` | null or string | `null` | Secrets file of the host in the private repository (secrets/<file>.yaml), only this file is copied to the host. Required when sops is enabled. |
 | `nixos.system.ssh.authorizedKeys` | list of string | `[   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBhC1nqSGZvIStHk...` | Public keys allowed to login as the system user. |
 | `nixos.system.ssh.enable` | boolean | `false` | Enable ssh with sshguard. |
-| `nixos.system.ssh.lanOnly` | boolean | `false` | Accept ssh only from the home LAN (IPv4 subnet, IPv6 ULA and link-local), e.g. on laptops in foreign networks. |
+| `nixos.system.ssh.lanOnly` | boolean | `false` | Accept ssh only from the IPv4 subnet of the home LAN, e.g. on laptops in foreign networks. |
 | `nixos.system.ssh.whitelist` | list of string | `[   "10.75.0.40"   "10.75.0.80" ]` | Addresses or networks never blocked by sshguard. |
 | `nixos.system.user.enable` | boolean | `false` | Setup the system user. |
 | `nixos.system.user.passwordFromSops` | boolean | `false` | Read the password hash of the system user from sops (user/<hostname>/<username>). |

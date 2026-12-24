@@ -54,6 +54,16 @@ in
   nixos.system.initrdssh.ip =
     if gateway == null then "dhcp" else "${net.ipv4}::${gateway}:${netmask}:::none";
 
+  nixos.system.networking.vps = true;
+
+  # TURN must not relay to the VPS itself: traffic to the own address runs over lo, which the
+  # firewall trusts, and would reach every local service.
+  services.coturn.extraConfig = lib.mkIf config.services.coturn.enable (
+    lib.concatMapStrings (address: "denied-peer-ip=${address}\n") (
+      lib.optional (net ? ipv4) net.ipv4 ++ lib.optional (ipv6 != null) ipv6
+    )
+  );
+
   # Contabo's router forgets the IPv6 neighbor entry of an idle VPS and then fails to resolve it
   # again ("No route to host" from outside, IPv4 unaffected). Regular outgoing traffic from the
   # global address keeps the entry alive.

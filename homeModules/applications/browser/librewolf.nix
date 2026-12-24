@@ -230,17 +230,21 @@ in
         EncryptedMediaExtensions = true;
 
         ExtensionSettings = {
+          # private_browsing: also active in private windows.
           "floccus@handmadeideas.org" = {
             "installation_mode" = "force_installed";
             "install_url" = "https://addons.mozilla.org/firefox/downloads/latest/floccus/latest.xpi";
+            "private_browsing" = true;
           };
           "keepassxc-browser@keepassxc.org" = {
             "installation_mode" = "force_installed";
             "install_url" = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser/latest.xpi";
+            "private_browsing" = true;
           };
           "plasma-browser-integration@kde.org" = {
             "installation_mode" = "force_installed";
             "install_url" = "https://addons.mozilla.org/firefox/downloads/latest/plasma-integration/latest.xpi";
+            "private_browsing" = true;
           };
           "languagetool-webextension@languagetool.org" = {
             "installation_mode" = "force_installed";

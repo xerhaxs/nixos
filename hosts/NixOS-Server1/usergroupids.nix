@@ -9,6 +9,7 @@
   users.groups = {
     api.gid = 998;
     forgejo.gid = 976;
+    games.gid = 547;
     gogrepoc.gid = 544;
     grafana.gid = 972;
     hass.gid = 286;
@@ -18,6 +19,7 @@
     lidarr.gid = 306;
     linkwarden.gid = 970;
     matter-server.gid = 545;
+    media.gid = 546;
     nzbhydra2.gid = 994;
     ollama.gid = 993;
     otbr.gid = 973;
@@ -37,7 +39,11 @@
   users.users = {
     admin = {
       uid = 1000;
-      extraGroups = [ "share" ];
+      extraGroups = [
+        "games"
+        "media"
+        "share"
+      ];
     };
 
     forgejo.uid = 979;
@@ -53,7 +59,7 @@
     jellyfin = {
       uid = 996;
       extraGroups = [
-        "share"
+        "media"
         "render"
         "video"
       ];
@@ -68,7 +74,7 @@
 
     lidarr = {
       uid = 306;
-      extraGroups = [ "share" ];
+      extraGroups = [ "media" ];
     };
 
     linkwarden.uid = 970;
@@ -81,10 +87,7 @@
 
     meli.uid = 994;
 
-    nzbhydra2 = {
-      uid = 991;
-      extraGroups = [ "share" ];
-    };
+    nzbhydra2.uid = 991;
 
     ollama = {
       uid = 990;
@@ -100,19 +103,19 @@
 
     radarr = {
       uid = 275;
-      extraGroups = [ "share" ];
+      extraGroups = [ "media" ];
     };
 
     radicale.uid = 989;
 
     readarr = {
       uid = 988;
-      extraGroups = [ "share" ];
+      extraGroups = [ "media" ];
     };
 
     sabnzbd = {
       uid = 986;
-      extraGroups = [ "share" ];
+      extraGroups = [ "media" ];
     };
 
     syncthing = {
@@ -122,7 +125,7 @@
 
     sonarr = {
       uid = 274;
-      extraGroups = [ "share" ];
+      extraGroups = [ "media" ];
     };
 
     webdav.uid = 322;

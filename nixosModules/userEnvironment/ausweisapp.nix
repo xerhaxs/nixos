@@ -25,7 +25,8 @@ in
 
   config = lib.mkIf (cfg.enable && userEnabled) {
     # Smartphone as card reader: the phone announces itself by UDP broadcast on this port
-    # (same as programs.ausweisapp.openFirewall, without the second copy of the package).
-    networking.firewall.allowedUDPPorts = [ 24727 ];
+    # (same as programs.ausweisapp.openFirewall, without the second copy of the package), only
+    # needed at home.
+    nixos.system.networking.lan.allowedUDPPorts = [ 24727 ];
   };
 }

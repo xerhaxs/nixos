@@ -40,7 +40,7 @@
         type = lib.types.bool;
         default = false;
         example = true;
-        description = "Accept ssh only from the home LAN (IPv4 subnet, IPv6 ULA and link-local), e.g. on laptops in foreign networks.";
+        description = "Accept ssh only from the IPv4 subnet of the home LAN, e.g. on laptops in foreign networks.";
       };
     };
   };
@@ -99,11 +99,8 @@
     # also find them under sudo -u, which does not see ~/.terminfo of the login user.
     environment.enableAllTerminfo = true;
 
-    networking.firewall.extraCommands = lib.mkIf config.nixos.system.ssh.lanOnly ''
-      iptables -A nixos-fw -p tcp -s ${config.nixos.system.networking.lan.subnet} --dport 22 -j nixos-fw-accept
-      ip6tables -A nixos-fw -p tcp -s fd00::/8 --dport 22 -j nixos-fw-accept
-      ip6tables -A nixos-fw -p tcp -s fe80::/10 --dport 22 -j nixos-fw-accept
-    '';
+    # IPv4 only: link-local and ULA addresses (fe80::/10, fd00::/8) exist in foreign networks too.
+    nixos.system.networking.lan.allowedTCPPorts = lib.mkIf config.nixos.system.ssh.lanOnly [ 22 ];
 
     # Host keys directly in /persistent: a persisted /etc/ssh is mounted after the activation and
     # hides sshd_config and authorized_keys.d on a fresh installation.

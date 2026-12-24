@@ -11,9 +11,9 @@ let
     "nofail"
     "_netdev"
     "x-systemd.mount-timeout=15s"
-    "gid=500,file_mode=0777,dir_mode=0777"
+    # Only the user (and the group nas) gets access, the client checks these modes locally.
+    "uid=${userName},gid=500,file_mode=0660,dir_mode=0770"
     "vers=3.1.1,credentials=${config.sops.secrets."nas-smb/user".path}"
-    "noperm"
     "nounix"
     "serverino"
   ];

@@ -41,7 +41,13 @@
       dataDir = "${config.nixos.server.dataDir}/readarr/";
     };
 
-    systemd.services.readarr.serviceConfig.UMask = "0007";
+    # Downloads and the library are both in the video share.
+    systemd.services.readarr.serviceConfig =
+      config.nixos.system.hardening.unitHardening
+      // config.nixos.server.fileshare.share.serviceAccess [ "video" ]
+      // {
+        UMask = "0007";
+      };
 
     services.nginx = {
       virtualHosts = {

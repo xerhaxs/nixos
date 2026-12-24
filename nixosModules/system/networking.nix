@@ -114,6 +114,12 @@ in
         description = "Use NetworkManager to manage network connections.";
       };
 
+      vps = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Host is a VPS outside the LAN (set by hosts/vps-uplink.nix).";
+      };
+
       lan = {
         enable = lib.mkOption {
           type = lib.types.bool;
@@ -133,6 +139,19 @@ in
           type = lib.types.str;
           default = "10.75.0.0/24";
           description = "Subnet of the home LAN.";
+        };
+
+        allowedTCPPorts = lib.mkOption {
+          type = lib.types.listOf lib.types.port;
+          default = [ ];
+          description = "TCP ports opened only for the IPv4 subnet of the home LAN (closed in foreign networks).";
+        };
+
+        allowedUDPPorts = lib.mkOption {
+          type = lib.types.listOf lib.types.port;
+          default = [ ];
+          example = [ 5353 ];
+          description = "UDP ports opened only for the IPv4 subnet of the home LAN (closed in foreign networks).";
         };
 
         gateway = lib.mkOption {
@@ -277,6 +296,17 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    networking.firewall.extraCommands = lib.concatStrings (
+      map (
+        port:
+        "iptables -A nixos-fw -p tcp -s ${cfg.lan.subnet} --dport ${toString port} -j nixos-fw-accept\n"
+      ) cfg.lan.allowedTCPPorts
+      ++ map (
+        port:
+        "iptables -A nixos-fw -p udp -s ${cfg.lan.subnet} --dport ${toString port} -j nixos-fw-accept\n"
+      ) cfg.lan.allowedUDPPorts
+    );
+
     networking = {
       networkmanager = lib.mkIf cfg.networkmanager.enable {
         enable = true;

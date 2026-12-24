@@ -239,6 +239,9 @@ in
         "harmony"
         "homeassistant_connect_zbt2"
         "matter"
+        # Dependency of weishaupt_modbus, listed so nixpkgs adds its Python packages (tmodbus with
+        # tenacity), otherwise the setup fails with "No module named 'tenacity'".
+        "modbus"
         "panasonic_bluray"
         "panasonic_viera"
         "prometheus"

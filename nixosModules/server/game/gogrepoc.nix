@@ -65,7 +65,7 @@ in
     users.users.gogrepoc = {
       isSystemUser = true;
       group = "gogrepoc";
-      extraGroups = [ "share" ];
+      extraGroups = [ "games" ];
       home = stateDir;
     };
     users.groups.gogrepoc = { };
@@ -77,16 +77,19 @@ in
       startAt = cfg.interval;
       # Skipped until the login has created the token.
       unitConfig.ConditionPathExists = "${stateDir}/gog-token.dat";
-      serviceConfig = {
-        Type = "oneshot";
-        User = "gogrepoc";
-        Group = "gogrepoc";
-        WorkingDirectory = stateDir;
-        # The game folders belong to the group share (setgid), new files stay readable over SMB.
-        UMask = "0007";
-        Nice = 10;
-        IOSchedulingClass = "idle";
-      };
+      serviceConfig =
+        config.nixos.system.hardening.unitHardening
+        // config.nixos.server.fileshare.share.serviceAccess [ "games" ]
+        // {
+          Type = "oneshot";
+          User = "gogrepoc";
+          Group = "gogrepoc";
+          WorkingDirectory = stateDir;
+          # The game folders belong to the group games (setgid), new files stay readable over SMB.
+          UMask = "0007";
+          Nice = 10;
+          IOSchedulingClass = "idle";
+        };
       script = ''
         ${lib.getExe pkgs.gogrepoc} update ${lib.escapeShellArgs filters}
         ${lib.getExe pkgs.gogrepoc} download ${lib.escapeShellArg cfg.directory} -skipextras ${lib.escapeShellArgs filters}

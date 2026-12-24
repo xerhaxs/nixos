@@ -20,8 +20,17 @@
   config = lib.mkIf config.nixos.server.fileshare.webdav.enable {
     sops.secrets."webdav-share/user-jf".restartUnits = [ "webdav.service" ];
 
-    systemd.services.webdav.serviceConfig.EnvironmentFile = [
-      config.sops.secrets."webdav-share/user-jf".path
+    systemd.services.webdav.serviceConfig = config.nixos.system.hardening.unitHardening // {
+      EnvironmentFile = [
+        config.sops.secrets."webdav-share/user-jf".path
+      ];
+      ProtectSystem = "strict";
+      ReadWritePaths = [ "${config.nixos.server.dataDir}/webdav" ];
+    };
+    # Files of jf, only for the service.
+    systemd.tmpfiles.rules = [
+      "d ${config.nixos.server.dataDir}/webdav 0700 webdav webdav -"
+      "d ${config.nixos.server.dataDir}/webdav/jf 0700 webdav webdav -"
     ];
 
     services.webdav = {

@@ -38,8 +38,10 @@
       enable = true;
       nssmdns4 = true;
       nssmdns6 = true;
-      openFirewall = true;
+      openFirewall = false;
     };
+    # mDNS only answers in the home LAN, in foreign networks the host announces nothing.
+    nixos.system.networking.lan.allowedUDPPorts = [ 5353 ];
 
     hardware.sane = {
       enable = true;

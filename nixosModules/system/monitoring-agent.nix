@@ -79,6 +79,13 @@ in
         description = "Addresses of the monitoring server in the LAN allowed to scrape the exporters.";
       };
 
+      localOnly = lib.mkOption {
+        type = lib.types.bool;
+        default = cfg.remote.enable || isServer1 || config.nixos.system.networking.vps;
+        defaultText = lib.literalExpression "remote.enable || NixOS-Server1 || config.nixos.system.networking.vps";
+        description = "Exporters listen on 127.0.0.1 only, no firewall rule for the scrapers: on NixOS-Server1 (scrapes itself) and on the VPS (only reachable over remote).";
+      };
+
       remote = {
         enable = lib.mkOption {
           type = lib.types.bool;
@@ -149,7 +156,7 @@ in
         };
       }
       (lib.genAttrs [ "node" "smartctl" "nginx" "postgres" ] (_: {
-        listenAddress = lib.mkIf (cfg.remote.enable || isServer1) "127.0.0.1";
+        listenAddress = lib.mkIf cfg.localOnly "127.0.0.1";
       }))
     ];
 
@@ -201,6 +208,6 @@ in
       };
     };
 
-    networking.firewall.extraCommands = lib.mkIf (!cfg.remote.enable) firewallRules;
+    networking.firewall.extraCommands = lib.mkIf (!cfg.localOnly) firewallRules;
   };
 }

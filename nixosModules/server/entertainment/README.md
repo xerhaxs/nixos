@@ -7,7 +7,7 @@ Media server and the automated media management (Usenet).
 ## How it works
 
 - Jellyfin streams the media, Sonarr/Radarr/Lidarr/Readarr manage series, movies, music and books, SABnzbd downloads and NZBHydra2 searches the indexers.
-- The services share the group `share` to access `nixos.server.fileshare.share.path`.
+- The services join the group `media` (folders `video`, `music`, `photo`) and see only the folders they need below `nixos.server.fileshare.share.path` (`serviceAccess`): SABnzbd, Sonarr, Radarr and Readarr `video`, Lidarr `video` and `music`, Jellyfin `video`, `music` and `photo`, NZBHydra2 none.
 
 ## Contents
 

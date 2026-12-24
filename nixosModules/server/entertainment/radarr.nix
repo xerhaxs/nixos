@@ -41,12 +41,14 @@
       dataDir = "${config.nixos.server.dataDir}/radarr";
     };
 
-    # PrivateUsers (nixpkgs default) drops the supplementary group share, the media folders are only
+    # PrivateUsers (nixpkgs default) drops the supplementary group media, the media folders are only
     # accessible through it (imports failed with "path does not exist or is not accessible").
-    systemd.services.radarr.serviceConfig = {
-      UMask = lib.mkForce "0007";
-      PrivateUsers = lib.mkForce false;
-    };
+    systemd.services.radarr.serviceConfig =
+      config.nixos.server.fileshare.share.serviceAccess [ "video" ]
+      // {
+        UMask = lib.mkForce "0007";
+        PrivateUsers = lib.mkForce false;
+      };
 
     services.nginx = {
       virtualHosts = {

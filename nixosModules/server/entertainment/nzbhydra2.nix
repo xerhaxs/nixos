@@ -24,7 +24,12 @@
       dataDir = "${config.nixos.server.dataDir}/nzbhydra2";
     };
 
-    systemd.services.nzbhydra2.serviceConfig.UMask = "0007";
+    # Only talks to the indexers and hands NZBs to SABnzbd over its API, no share needed.
+    systemd.services.nzbhydra2.serviceConfig =
+      config.nixos.server.fileshare.share.serviceAccess [ ]
+      // {
+        UMask = "0007";
+      };
 
     services.nginx = {
       virtualHosts = {
