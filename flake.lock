@@ -477,18 +477,6 @@
         "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Zebwcvua/jei-26.3-fabric-31.14.0.72.jar"
       }
     },
-    "mc-krypton": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-Wca4diaXWHaK0UP0DFpSied7lXnaf++1lXA3bNtYpw0=",
-        "type": "file",
-        "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar"
-      }
-    },
     "mc-lithium": {
       "flake": false,
       "locked": {
@@ -857,7 +845,6 @@
         "mc-happy-ghast-stopper": "mc-happy-ghast-stopper",
         "mc-inventory-essentials": "mc-inventory-essentials",
         "mc-jei": "mc-jei",
-        "mc-krypton": "mc-krypton",
         "mc-lithium": "mc-lithium",
         "mc-luckperms": "mc-luckperms",
         "mc-mezzconfig": "mc-mezzconfig",

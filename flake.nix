@@ -98,7 +98,8 @@
     };
     # Fabric mods of the Minecraft server (Modrinth, Minecraft 26.3), every input mc-<project>
     # becomes mods/<project>.jar (hosts/NixOS-ServerGaming/minecraft.nix). The newest release each;
-    # MezzConfig (needed by JEI) exists only as beta.
+    # MezzConfig (needed by JEI) exists only as beta. No Krypton: 0.3.2 lost chunk packets, clients
+    # stood on missing blocks thousands of times a day (26.12.2026).
     mc-balm = {
       url = "https://cdn.modrinth.com/data/MBAkmtvl/versions/MYj31XNG/balm-fabric-26.3-26.3.0.3.jar";
       flake = false;
@@ -137,10 +138,6 @@
     };
     mc-jei = {
       url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Zebwcvua/jei-26.3-fabric-31.14.0.72.jar";
-      flake = false;
-    };
-    mc-krypton = {
-      url = "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar";
       flake = false;
     };
     mc-lithium = {
